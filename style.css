@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #fcebf5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    gap: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: auto;
+    position: relative;
+    background-image: radial-gradient(#ffa6e1 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.window {
+    width: 1250px;
+    height: 750px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 3px solid #ffb1e1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+.title-bar {
+    background: #ccf7ff;
+    border-bottom: 3px solid #ffafe4;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffafe4;
+    font-weight: bold;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.title-bar-text {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.title-bar-controls button {
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    border: 2px solid #ffb1e1;
+    border-right-color: #ff85d1;
+    border-bottom-color: #ffa6e1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 24px;
+    color: #ffa6e1;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.title-bar-controls button:active {
+    border: 2px solid #ff85d1;
+    border-right-color: #ffb1e1;
+    border-bottom-color: #ffb1e1;
+}
+
+.window-body {
+    flex: 1;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.contentArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+}
+
+.portfolio-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 10.5rem;
+    color: #bbf0ff;
+    -webkit-text-stroke: 1.5px #000;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-logo {
+    max-width: 650px;
+    height: auto;
+}
+
+.charms-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.charm {
+    position: absolute;
+    pointer-events: auto;
+    filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+    animation: float 4s ease-in-out infinite;
+}
+
+.charm:hover {
+    transform: scale(1.1) rotate(5deg);
+    cursor: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="%23ff66cc" stroke="black" stroke-width="1"/></svg>'), auto;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+#charm1 {
+    top: 10%;
+    left: -170px;
+    width: 260px;
+    animation-delay: 0s;
+}
+
+#charm2 {
+    top: 55%;
+    left: -130px;
+    width: 250px;
+    animation-delay: 1s;
+}
+
+#charm3 {
+    top: 15%;
+    right: -110px;
+    width: 240px;
+    animation-delay: 2s;
+}
+
+#charm4 {
+    top: 60%;
+    right: -130px;
+    width: 250px;
+    animation-delay: 0.5s;
+}
+
+.small-windows-container {
+    display: flex;
+    width: 1250px;
+    justify-content: space-between;
+    margin-top: 50px;
+    z-index: 10;
+}
+
+.small-window {
+    width: calc(50% - 20px);
+    height: 700px;
+}
+
+.window-content-padding {
+    padding: 0;
+}
+
+.inside-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-bottom: 3px solid #ffb1e1;
+}
+
+.bio-text {
+    font-family: 'Acumin Pro Light', 'Acumin Variable Concept', 'Segoe UI', sans-serif;
+    font-weight: 300;
+    font-size: 1.8rem;
+    line-height: 1.6;
+    color: #494949;
+    padding: 50px;
+    text-align: justify;
+}
